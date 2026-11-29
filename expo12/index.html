@@ -70,7 +70,7 @@ footer a{color:var(--mute)}
 <main>
 <div class="wrap">
   <h1>Спасибо за интервью!</h1>
-  <p class="lead">Короткий ролик с вашей мыслью и фотографии со съёмки пришлём лично — туда, куда договорились после записи. Если материалы нужны вашей пресс-службе, напишите в <a href="https://t.me/Egmarch" style="color:var(--ink);text-underline-offset:3px">Telegram</a>.</p>
+  <p class="lead">Короткий ролик с вашей мыслью и фотографии со съёмки пришлём лично — туда, куда договорились после записи. Если материалы нужны вашей пресс-службе, напишите в <a href="https://t.me/marchensecr_bot?start=m_expo" style="color:var(--ink);text-underline-offset:3px">Telegram</a>.</p>
 
   <hr>
 
@@ -93,12 +93,11 @@ footer a{color:var(--mute)}
     <b>Получил, спасибо.</b>
     Отвечу в ближайшее время с примером и форматом.
   </div>
-  <a class="tg" href="https://t.me/Egmarch" target="_blank" rel="noopener">
+  <a class="tg" href="https://t.me/marchensecr_bot?start=m_expo" target="_blank" rel="noopener">
     <span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.1 2.7 11.5c-.9.4-.9 1.1-.2 1.3l4.9 1.5 1.9 5.8c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.7-.8l3.2-15.2c.3-1.2-.5-1.8-1.3-1.6zM9 14l9.1-5.7c.4-.3.8-.1.5.2L11 15.7l-.3 3.3L9 14z"/></svg></span>
-    <span><b>Написать в Telegram</b><small>@Egmarch · отвечу лично</small></span>
+    <span><b>Написать в Telegram</b><small>откроется чат с нашим ботом</small></span>
     <span class="ar" aria-hidden="true">→</span>
   </a>
-  <p class="alt" style="margin-top:18px">Или позвоните: <a href="tel:+79231775251">+7 923 177-52-51</a></p>
 </div>
 </main>
 
@@ -125,8 +124,8 @@ footer a{color:var(--mute)}
       // оба канала не сработали: открываем Telegram с готовым текстом
       try{navigator.clipboard&&navigator.clipboard.writeText(text)}catch(_){}
       btn.disabled=false;
-      show('Не удалось отправить. Откроется Telegram с готовым текстом.');
-      window.open('https://t.me/Egmarch?text='+encodeURIComponent(text),'_blank');
+      show('Не удалось отправить. Откроется Telegram: текст заявки скопирован, вставьте его в чат.');
+      window.open('https://t.me/marchensecr_bot?start=m_expo','_blank');
     });
   });
 })();

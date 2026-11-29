@@ -61,6 +61,7 @@ def make(src, key):
     t = sub1(r'<meta content="[^"]*" property="og:url"/>', '<meta content="%s" property="og:url"/>' % p['url'], t)
     t = re.sub(r'<body data-page="[a-z]+">', '<body data-page="%s">' % key, t, count=1)
     if key != 'home':
+        t = t.replace('?start=m_site', '?start=m_%s' % key)
         t = re.sub(r'<html lang="ru"[^>]*>', '<html lang="ru" data-root="../">', t, count=1)
         t = re.sub(r'(href|src)="(?:\./|(?=assets/|3d/|podcast/|youtube/|smeta/))', lambda m: '%s="../' % m.group(1), t)
     return t

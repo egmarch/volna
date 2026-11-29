@@ -6,7 +6,7 @@ export const BRAND = {
   calcUrl: '../smeta/index.html#calculator',
   youtubeUrl: '../youtube/index.html',
   // Куда отправлять заявку. Если пусто — заявка копируется в буфер и открывается Telegram.
-  telegram: 'https://t.me/Egmarch',
+  telegram: 'https://t.me/marchensecr_bot?start=m_3d',
   // Куда уходят заявки. endpoint — адрес Cloudflare Worker (он шлёт в Telegram, токен хранится в секретах Worker).
   // web3formsKey — публичный ключ формы на почту (адрес почты на сайте не показывается).
   form: {

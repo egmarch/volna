@@ -38,7 +38,7 @@ export default function EstimatorModal() {
     if (ok) return setStatus('sent')
     // запасной путь: открываем Telegram с готовым текстом
     try { await navigator.clipboard.writeText(text) } catch { /* буфер недоступен */ }
-    window.open(`${BRAND.telegram}?text=${encodeURIComponent(text)}`, '_blank', 'noopener')
+    window.open(BRAND.telegram, '_blank', 'noopener')
     setStatus('fallback')
   }
 
