@@ -23,15 +23,17 @@ header nav a:hover{color:var(--ink)}
 
 section{padding-top:64px}
 h1{font-size:clamp(34px,7.4vw,58px);line-height:1.08;font-weight:800;letter-spacing:-.03em;overflow-wrap:break-word}
-h1::after{content:'';display:block;width:96px;height:5px;border-radius:3px;background:var(--g);margin-top:22px}
+h1::after,h2.big::after{content:'';display:block;width:96px;height:5px;border-radius:3px;background:var(--g);margin-top:22px}
 h2{font-size:clamp(24px,4.6vw,32px);line-height:1.2;font-weight:700;letter-spacing:-.01em}
 h3{font-size:20px;line-height:1.3;font-weight:700}
 .sub{margin-top:12px;max-width:36em}
 .lead{margin-top:22px;max-width:34em}
 
-.thanks{margin-top:36px;padding:20px 22px;border-radius:20px;background:var(--card);border:1px solid var(--hair);font-size:16px}
-.thanks b{display:block;font-size:20px;margin-bottom:4px}
+.thanks{margin-top:64px;color:var(--mute);padding:20px 22px;border-radius:20px;background:var(--card);border:1px solid var(--hair);font-size:16px}
+.thanks b{display:block;font-size:17px;margin-bottom:4px}
 .hero{padding-top:56px}
+.offer{padding-top:80px}
+h2.big{font-size:clamp(30px,6.4vw,48px);line-height:1.1;font-weight:800;letter-spacing:-.025em}
 
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;font-size:17px;color:#111314;background:var(--g);border:1px solid transparent;border-radius:999px;padding:15px 28px;cursor:pointer;text-decoration:none;transition:transform .15s,opacity .15s}
@@ -44,6 +46,20 @@ h3{font-size:20px;line-height:1.3;font-weight:700}
 .pill{background:var(--g);color:#111314;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 12px;border-radius:999px;white-space:nowrap}
 .status-text{flex:1 1 220px}
 .status a{font-weight:700;white-space:nowrap}
+/* полоса дней: кружки и стрелки слева направо */
+.track{flex:1 0 100%;display:grid;grid-template-columns:repeat(3,1fr);list-style:none;padding:6px 0 0}
+.track li{position:relative;display:grid;justify-items:center;gap:6px}
+.track .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--bg2);border:2px solid var(--hair2);color:var(--mute)}
+.track small{font-size:13px;color:var(--mute)}
+.track li+li::before{content:'';position:absolute;top:20px;left:calc(-50% + 32px);width:calc(100% - 66px);height:4px;border-radius:2px;background:var(--hair2)}
+.track li+li::after{content:'';position:absolute;top:15px;left:calc(50% - 36px);border-left:10px solid var(--hair2);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.track li[data-state=done] .dot,.track li[data-state=now] .dot{background:var(--g);border-color:transparent;color:#111314}
+.track li[data-state=now] .dot{animation:ring 2s ease-out infinite}
+.track li[data-state=now] small{color:var(--ink);font-weight:700}
+.track li+li[data-state=done]::before,.track li+li[data-state=now]::before{background:var(--g);transform-origin:left;animation:fill 1s ease-out both}
+.track li+li[data-state=done]::after,.track li+li[data-state=now]::after{border-left-color:#8a93ff}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(242,163,138,.6)}100%{box-shadow:0 0 0 12px rgba(242,163,138,0)}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
 .works{display:grid;gap:14px;margin-top:26px}
 .work{display:block;text-decoration:none;border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--hair);transition:transform .15s,border-color .15s}
@@ -78,7 +94,23 @@ h3{font-size:20px;line-height:1.3;font-weight:700}
 .card:not([href]){border-style:dashed}
 .card small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--warm)}
 .card p{font-size:15px;color:var(--mute)}
-.card-go{margin-top:auto;padding-top:6px;font-weight:700;font-size:15px}
+.card-go{margin-top:auto;align-self:flex-start;font-weight:700;font-size:15px;padding:10px 20px;border-radius:999px;border:1px dashed var(--hair2);color:var(--mute)}
+.card[href] .card-go{border-color:transparent;color:#111314;background:linear-gradient(90deg,#fbfd76,#f2a38a 25%,#8a93ff 50%,#f2a38a 75%,#fbfd76);background-size:200% 100%;animation:flow 4s linear infinite,breathe 2.4s ease-in-out infinite}
+@keyframes flow{to{background-position:-200% 0}}
+@keyframes breathe{50%{transform:scale(1.04)}}
+
+.gallery-title{margin-top:30px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.gallery a{display:block;border-radius:14px;overflow:hidden;background:var(--bg2);transition:transform .15s}
+.gallery a:hover{transform:translateY(-2px)}
+.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gallery .soon{aspect-ratio:4/3;display:grid;place-content:center;text-align:center;padding:6px;border-radius:14px;border:1px dashed var(--hair2);font-size:14px;line-height:1.35;color:var(--mute)}
+.gallery .soon small{display:block;font-size:12px}
+.btn.small{font-size:15px;padding:11px 20px}
+.services{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin-top:24px}
+.services li{font-size:14px;line-height:1.35;color:var(--soft);padding:7px 14px;border-radius:999px;border:1px solid var(--hair2);background:var(--card)}
+.fine{margin-top:16px;max-width:38em;font-size:15px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
 
 .panel{padding:28px 24px;border-radius:24px;background:var(--card);border:1px solid var(--hair)}

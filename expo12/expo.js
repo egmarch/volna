@@ -14,6 +14,8 @@
     return today < date ? 'future' : 'late';
   }
 
+  function stepState(today, date) { return today > date ? 'done' : today === date ? 'now' : 'next'; }
+
   function statusFor(today, count) {
     if (today < FIRST) return { pill: 'С 1 декабря', text: 'Три дня подряд — новое на этой странице.' };
     if (today <= LAST) {
@@ -23,7 +25,7 @@
     return { pill: 'Итоги', text: count >= 3 ? 'Отчёты за все три дня — на этой странице.' : 'Отчёты и разборы — на этой странице.' };
   }
 
-  var api = { nskDate: nskDate, human: human, isOpen: isOpen, dayState: dayState, statusFor: statusFor };
+  var api = { nskDate: nskDate, human: human, isOpen: isOpen, dayState: dayState, stepState: stepState, statusFor: statusFor };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   /* ---------- страница ---------- */
@@ -46,6 +48,14 @@
     el.querySelector('summary').addEventListener('click', function (e) { if (state !== 'published') e.preventDefault(); });
   });
   if (newest) newest.open = true;
+
+  all('[data-step]').forEach(function (el) {
+    el.dataset.state = stepState(today, el.dataset.step);
+    if (el.dataset.state === 'now') el.setAttribute('aria-current', 'step');
+  });
+
+  var gallery = document.getElementById('gallery');
+  if (gallery && gallery.querySelector('img')) all('#gallery .soon').forEach(function (el) { el.hidden = true; });
 
   var status = document.getElementById('status');
   if (status) {
