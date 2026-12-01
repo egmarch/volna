@@ -790,7 +790,7 @@ $('#make-email').onclick=async()=>{
   const res=await Promise.allSettled(jobs);
   const ok=res.some(r=>r.status==='fulfilled'&&r.value===true);
   btn.disabled=false;
-  if(ok){toast('Заявка отправлена — продюсер свяжется с вами');$('#req-task').value='';$('#req-place').value='';lastLeadKey='';closeLead();return}
+  if(ok){window.ym&&ym(114808354,'reachGoal','form_sent');toast('Заявка отправлена — продюсер свяжется с вами');$('#req-task').value='';$('#req-place').value='';lastLeadKey='';closeLead();return}
   try{await navigator.clipboard.writeText(text)}catch(e){}
   window.open(studio.tg+'?start=m_'+(PAGE==='home'?'site':PAGE),'_blank','noopener');
   toast('Не удалось отправить автоматически — открываем Telegram: текст скопирован, вставьте его в чат');

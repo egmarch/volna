@@ -19,6 +19,24 @@
 
 </head>
 <body data-page="home">
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114808354', 'ym');
+
+    ym(114808354, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114808354" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<script>
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('a[href^="https://t.me/"]'))ym(114808354,'reachGoal','tg_click');
+});
+</script>
 <div class="scroll-progress" id="scroll-progress"></div>
 <header class="site-header">
 <div class="container header-inner">
@@ -1160,7 +1178,7 @@
 </div>
 </main>
 <footer class="site-footer">
-<div class="container footer-inner"><a aria-label="VOLNA film — на главную" class="brand" href="./#top"><img alt="VOLNA" class="vf-word" src="assets/img-3ba2a6c1a3.png"/></a><div class="footer-contacts"><a href="https://t.me/marchensecr_bot?start=m_site" rel="noopener" target="_blank">Telegram</a></div><p class="footer-note">VOLNA film · Новосибирск и проекты по всей России. Работаем по договору и ЭДО, передаём права на видео. Все цены в рублях; расчёт калькулятора предварительный и не является публичной офертой.</p><p class="footer-note footer-studio">Наша студийная база в Новосибирске: <a href="https://revolvernsk.ru/podcast/?utm_source=marchen&utm_medium=referral" rel="noopener" target="_blank">REVOLVER PODCAST</a> (съёмочный павильон) • <a href="https://revolvernsk.ru/sound/?utm_source=marchen&utm_medium=referral" rel="noopener" target="_blank">REVOLVER SOUND</a> (звукозапись)</p><div class="footer-links"><a href="podcast/#packages">Пакеты</a><a href="smeta/#price">Прайс</a><a href="smeta/#calculator">Калькулятор</a><a class="" href="./#portfolio">Портфолио</a><a href="podcast/">Подкасты и Shorts</a><a href="smeta/">Расчёт стоимости</a><button class="hx-textbtn" data-kp type="button">Скачать КП (PDF)</button></div></div>
+<div class="container footer-inner"><a aria-label="VOLNA film — на главную" class="brand" href="./#top"><img alt="VOLNA" class="vf-word" src="assets/img-3ba2a6c1a3.png"/></a><div class="footer-contacts"><a href="https://t.me/marchensecr_bot?start=m_site" rel="noopener" target="_blank">Telegram</a></div><p class="footer-note">VOLNA film · Новосибирск и проекты по всей России. Работаем по договору и ЭДО, передаём права на видео. Все цены в рублях; расчёт калькулятора предварительный и не является публичной офертой.</p><p class="footer-note footer-studio">Наша студийная база в Новосибирске: <a href="https://revolvernsk.ru/podcast/?utm_source=marchen&utm_medium=referral" rel="noopener" target="_blank">REVOLVER PODCAST</a> (съёмочный павильон) • <a href="https://revolvernsk.ru/sound/?utm_source=marchen&utm_medium=referral" rel="noopener" target="_blank">REVOLVER SOUND</a> (звукозапись)</p><p class="footer-note">Для статистики посещений сайт использует Яндекс.Метрику и файлы cookie.</p><div class="footer-links"><a href="podcast/#packages">Пакеты</a><a href="smeta/#price">Прайс</a><a href="smeta/#calculator">Калькулятор</a><a class="" href="./#portfolio">Портфолио</a><a href="podcast/">Подкасты и Shorts</a><a href="smeta/">Расчёт стоимости</a><button class="hx-textbtn" data-kp type="button">Скачать КП (PDF)</button></div></div>
 </footer>
 <dialog aria-labelledby="lead-title" class="lead-dialog" id="lead-dialog">
 <div class="lead-panel">
@@ -1170,9 +1188,9 @@
 <div class="lead-selected" hidden id="lead-selected"><span><small id="lead-selected-kind">Вы выбрали работу</small><b id="lead-selected-title"></b></span><button class="lead-clear" id="lead-clear" type="button">Другая задача</button></div>
 <p class="lead-question" hidden id="lead-question"></p>
 <label>Формат<select id="req-format"><option>Другой проект</option><option>Фильм</option><option>Реклама</option><option>Съёмка мероприятия</option><option>Экспертный контент</option><option>YouTube-продюсирование</option></select></label>
-<label><span id="req-task-label">Что зритель должен понять или сделать?</span><textarea id="req-task" placeholder="Например, понять, чем наша технология отличается от аналогов" rows="3"></textarea></label>
-<label><span id="req-place-label">Город, площадка и желаемая дата</span><input id="req-place" placeholder="Например, съёмка в цехе к отраслевой выставке"/></label>
-<label>Компания и контакт для ответа<input id="req-contact" placeholder="Имя и рабочая почта или телефон"/></label>
+<label><span id="req-task-label">Что зритель должен понять или сделать?</span><textarea id="req-task" class="ym-disable-keys" placeholder="Например, понять, чем наша технология отличается от аналогов" rows="3"></textarea></label>
+<label><span id="req-place-label">Город, площадка и желаемая дата</span><input id="req-place" class="ym-disable-keys" placeholder="Например, съёмка в цехе к отраслевой выставке"/></label>
+<label>Компания и контакт для ответа<input id="req-contact" class="ym-disable-keys" placeholder="Имя и рабочая почта или телефон"/></label>
 <details hidden id="attachment"><summary>Приложенная смета · посмотреть</summary><pre id="attach-text"></pre><button class="btn btn-outline" id="detach" type="button">Убрать приложение</button></details>
 <p class="subnote" id="recipient-note"></p>
 <div class="lead-actions"><button class="btn btn-accent" id="make-email" type="button">Отправить заявку</button> <button class="btn btn-outline" id="save-brief" type="button">Скачать бриф (.txt)</button></div>
@@ -1182,6 +1200,6 @@
 </dialog>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
 <div id="print-area"></div>
-<script src="assets/site.js?v=54b9dba7"></script>
+<script src="assets/site.js?v=73402126"></script>
 </body>
 </html>

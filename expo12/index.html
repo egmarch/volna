@@ -19,6 +19,24 @@
 <link rel="stylesheet" href="expo.css?v=8">
 </head>
 <body>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114808354', 'ym');
+
+    ym(114808354, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114808354" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<script>
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('a[href^="https://t.me/"]'))ym(114808354,'reachGoal','tg_click');
+});
+</script>
 <img class="waves a" src="waves.svg" alt="">
 <img class="waves b" src="waves.svg" alt="">
 <div class="strip"></div>
@@ -98,17 +116,17 @@
     <p class="sub">Новый объект — партнёрам, производство — заказчикам, опыт вашей команды — будущим клиентам. Напишите в двух словах: пришлю близкий по задаче пример из работ VOLNA film, предложу формат и сориентирую по бюджету. Можно в переписке, без созвона.</p>
     <form id="f" novalidate>
       <label>Что и кому хотите показать
-        <textarea id="task" name="task" required placeholder="Например: показать новое производство заказчикам"></textarea>
+        <textarea id="task" class="ym-disable-keys" name="task" required placeholder="Например: показать новое производство заказчикам"></textarea>
       </label>
       <label>Как с вами связаться
-        <input id="contact" name="contact" required autocomplete="off" placeholder="Telegram или телефон">
+        <input id="contact" class="ym-disable-keys" name="contact" required autocomplete="off" placeholder="Telegram или телефон">
       </label>
       <input class="hp" id="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" id="send" type="submit">Подобрать формат для моей задачи →</button>
       <p class="alt" id="err" role="alert" hidden></p>
       <div class="fallback" id="fallback" hidden>
         <label>Текст заявки — выделите и скопируйте
-          <textarea id="copytext" readonly></textarea>
+          <textarea id="copytext" class="ym-disable-keys" readonly></textarea>
         </label>
         <a class="btn ghost small" href="https://t.me/marchensecr_bot?start=m_expo" target="_blank" rel="noopener">Открыть Telegram →</a>
       </div>
@@ -138,7 +156,7 @@
 </div>
 </main>
 
-<footer><div class="wrap">VOLNA film — коммерческие медиапроекты и подкасты под ключ · Новосибирск · <a href="../">marchen.ru</a></div></footer>
+<footer><div class="wrap">VOLNA film — коммерческие медиапроекты и подкасты под ключ · Новосибирск · <a href="../">marchen.ru</a><br><small>Для статистики посещений сайт использует Яндекс.Метрику и файлы cookie.</small></div></footer>
 
 <div class="sticky off" id="sticky"><a class="btn" href="https://t.me/marchensecr_bot?start=m_expo">Обсудить съёмку →</a></div>
 
@@ -161,7 +179,7 @@
     var fd=new FormData();fd.append('access_key',FORM.web3formsKey);fd.append('subject','VOLNA film — expo12');fd.append('from_name','Страница expo12');fd.append('message',text);
     jobs.push(fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}).then(function(r){return r.ok}).catch(function(){return false}));
     Promise.all(jobs).then(function(res){
-      if(res.some(Boolean)){f.hidden=true;done.hidden=false;return}
+      if(res.some(Boolean)){ym(114808354,'reachGoal','form_sent');f.hidden=true;done.hidden=false;return}
       // оба канала не сработали: показываем текст, чтобы его можно было отправить вручную
       btn.disabled=false;
       copytext.value=text;fallback.hidden=false;
