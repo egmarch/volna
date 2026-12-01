@@ -20,9 +20,9 @@
     if (today < FIRST) return { pill: 'С 1 декабря', text: 'Три дня подряд — новое на этой странице.' };
     if (today <= LAST) {
       var n = Number(today.slice(8));
-      return { pill: 'День ' + n + ' из 3', text: n < 3 ? 'Каждый день здесь появляется новое. Загляните и завтра.' : 'Сегодня последний день: собираем общий вывод.' };
+      return { pill: 'День ' + n + ' из 3', text: n < 3 ? 'Каждый день здесь появляется новое. Загляните и завтра.' : 'Сегодня последний день.' };
     }
-    return { pill: 'Итоги', text: count >= 3 ? 'Отчёты за все три дня — на этой странице.' : 'Отчёты и разборы — на этой странице.' };
+    return { pill: 'Итоги', text: count >= 3 ? 'Отчёты за все три дня — на этой странице.' : 'Разборы — на этой странице.' };
   }
 
   var api = { nskDate: nskDate, human: human, isOpen: isOpen, dayState: dayState, stepState: stepState, statusFor: statusFor };
