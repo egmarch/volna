@@ -17,10 +17,11 @@
   function stepState(today, date) { return today > date ? 'done' : today === date ? 'now' : 'next'; }
 
   function statusFor(today, count) {
-    if (today < FIRST) return { pill: 'С 1 декабря', text: 'Три дня подряд — новое на этой странице.' };
+    if (today < FIRST) return { pill: 'С 1 декабря', text: 'Разборы откроются на этой странице.' };
     if (today <= LAST) {
       var n = Number(today.slice(8));
-      return { pill: 'День ' + n + ' из 3', text: n < 3 ? 'Каждый день здесь появляется новое. Загляните и завтра.' : 'Сегодня последний день.' };
+      var text = ['Завтра здесь откроется второй разбор. Загляните.', 'Оба разбора открыты — на этой странице.', 'Сегодня последний день. Оба разбора — на этой странице.'][n - 1];
+      return { pill: 'День ' + n + ' из 3', text: text };
     }
     return { pill: 'Итоги', text: count >= 3 ? 'Отчёты за все три дня — на этой странице.' : 'Разборы — на этой странице.' };
   }
