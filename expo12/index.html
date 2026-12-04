@@ -16,7 +16,7 @@
 <meta property="og:image:width" content="960">
 <meta property="og:image:height" content="540">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="expo.css?v=9">
+<link rel="stylesheet" href="expo.css?v=11">
 </head>
 <body>
 <!-- Yandex.Metrika counter -->
@@ -63,15 +63,53 @@ document.addEventListener('click',function(e){
     <p class="fine">Съёмка на профессиональном кинооборудовании.</p>
   </div>
 
-  <div class="status" id="status" hidden>
-    <span class="pill"></span>
-    <span class="status-text"></span>
-    <ol class="track" aria-label="Дни конференции">
-      <li data-step="2026-12-01"><span class="dot">1</span><small>1 декабря</small></li>
-      <li data-step="2026-12-02"><span class="dot">2</span><small>2 декабря</small></li>
-      <li data-step="2026-12-03"><span class="dot">3</span><small>3 декабря</small></li>
-    </ol>
+  <div class="status timer" id="timer" data-until="2026-12-05T14:00:00+07:00" hidden>
+    <span class="pill">Обратный отсчёт</span>
+    <span class="status-text">До завтра, 14:00 по Новосибирску</span>
+    <div class="clock" role="timer" aria-live="off">
+      <div><b data-u="d">0</b><small>дн</small></div>
+      <div><b data-u="h">00</b><small>час</small></div>
+      <div><b data-u="m">00</b><small>мин</small></div>
+      <div><b data-u="s">00</b><small>сек</small></div>
+    </div>
   </div>
+
+  <section id="report">
+    <h2>Отчёт · день 1</h2>
+    <p class="sub">Пять коротких вертикальных видео с разговорами с фермерами. Загружаем — загляните позже.</p>
+    <div class="vids">
+      <div class="vid c1">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M60 112V40"/><path d="M60 40c-9-4-11-13-7-21 9 3 12 12 7 21zM60 40c9-4 11-13 7-21-9 3-12 12-7 21zM60 62c-9-4-11-13-7-21 9 3 12 12 7 21zM60 62c9-4 11-13 7-21-9 3-12 12-7 21zM60 84c-9-4-11-13-7-21 9 3 12 12 7 21zM60 84c9-4 11-13 7-21-9 3-12 12-7 21z"/></g></svg>
+        <span class="vid-n">1</span>
+        <span class="vid-play" aria-hidden="true"></span>
+        <span class="vid-t"><b>Поле</b>Видео появится здесь</span>
+      </div>
+      <div class="vid c2">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M60 38c-14-10-34-2-34 22 0 22 16 40 34 40s34-18 34-40c0-24-20-32-34-22z"/><path d="M60 38c0-10 4-18 12-22"/><path d="M64 24c8-4 16-2 20 4-8 4-16 2-20-4z"/></g></svg>
+        <span class="vid-n">2</span>
+        <span class="vid-play" aria-hidden="true"></span>
+        <span class="vid-t"><b>Урожай</b>Видео появится здесь</span>
+      </div>
+      <div class="vid c3">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="60" cy="70" r="20"/><path d="M60 30v-12M24 70H12M108 70H96M34 44l-8-8M86 44l8-8"/><path d="M8 108c20-10 34-10 52 0s34 10 52 0"/></g></svg>
+        <span class="vid-n">3</span>
+        <span class="vid-play" aria-hidden="true"></span>
+        <span class="vid-t"><b>Утро на ферме</b>Видео появится здесь</span>
+      </div>
+      <div class="vid c4">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M44 14h32l-4 20c14 8 20 22 20 40v30c0 4-4 8-8 8H36c-4 0-8-4-8-8V74c0-18 6-32 20-40z"/><path d="M30 70h60"/></g></svg>
+        <span class="vid-n">4</span>
+        <span class="vid-play" aria-hidden="true"></span>
+        <span class="vid-t"><b>Продукт</b>Видео появится здесь</span>
+      </div>
+      <div class="vid c5">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 98C16 52 48 18 100 18c2 52-26 84-70 82"/><path d="M22 98c20-30 38-46 60-60"/></g></svg>
+        <span class="vid-n">5</span>
+        <span class="vid-play" aria-hidden="true"></span>
+        <span class="vid-t"><b>Земля</b>Видео появится здесь</span>
+      </div>
+    </div>
+  </section>
 
   <section>
     <h2>Сняли более 100 подкастов</h2>
@@ -160,7 +198,7 @@ document.addEventListener('click',function(e){
 
 <div class="sticky off" id="sticky"><a class="btn" href="https://t.me/Egmarch">Обсудить съёмку →</a></div>
 
-<script src="expo.js?v=7"></script>
+<script src="expo.js?v=8"></script>
 <script>
 (function(){
   var FORM={endpoint:'https://volna-leads.marchen.workers.dev',web3formsKey:'246fd5d1-07e1-4796-921d-62bdc22d6393'};

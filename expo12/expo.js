@@ -58,12 +58,29 @@
   var gallery = document.getElementById('gallery');
   if (gallery && gallery.querySelector('img')) all('#gallery .soon').forEach(function (el) { el.hidden = true; });
 
-  var status = document.getElementById('status');
-  if (status) {
-    var s = statusFor(today, count);
-    status.querySelector('.pill').textContent = s.pill;
-    status.querySelector('.status-text').textContent = s.text;
-    status.hidden = false;
+  var timer = document.getElementById('timer');
+  if (timer) {
+    var until = Date.parse(timer.dataset.until);
+    var start = Date.now(), t0 = local && test ? Date.parse(test + 'T12:00:00+07:00') : null; // ?now= двигает и таймер
+    var u = {}; ['d', 'h', 'm', 's'].forEach(function (k) { u[k] = timer.querySelector('[data-u=' + k + ']'); });
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var tick = function () {
+      var now = t0 === null ? Date.now() : t0 + (Date.now() - start);
+      var left = Math.max(0, Math.floor((until - now) / 1000));
+      if (!left) {
+        timer.dataset.done = 'true';
+        timer.querySelector('.pill').textContent = 'Началось';
+        timer.querySelector('.status-text').textContent = 'Время пришло.';
+        clearInterval(iv);
+        return;
+      }
+      u.d.textContent = Math.floor(left / 86400);
+      u.h.textContent = pad(Math.floor(left % 86400 / 3600));
+      u.m.textContent = pad(Math.floor(left % 3600 / 60));
+      u.s.textContent = pad(left % 60);
+    };
+    var iv = setInterval(tick, 1000); tick();
+    timer.hidden = false;
   }
 
   all('[data-release]').forEach(function (el) {
