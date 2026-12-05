@@ -111,4 +111,37 @@
     ['mouseleave', 'focusout', 'touchend'].forEach(function (e) { wrap.addEventListener(e, function () { paused = false; }, { passive: true }); });
     setInterval(function () { if (!paused && !document.hidden) step(1); }, 10000);
   })();
+  /* плеер VK прямо на странице (без перехода в приложение) */
+  (function () {
+    var cards = all('a.vid[href*="clip-"]');
+    if (!cards.length) return;
+    var box = document.createElement('div');
+    box.className = 'player'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Видео');
+    box.innerHTML = '<div class="player-frame"><iframe title="Видео" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button type="button" class="player-x" aria-label="Закрыть"></button>';
+    document.body.appendChild(box);
+    var frame = box.querySelector('iframe'), last = null;
+    function open(a) {
+      var m = /clip(-?\d+)_(\d+)/.exec(a.getAttribute('href'));
+      if (!m) return false;
+      last = a;
+      frame.src = 'https://vkvideo.ru/video_ext.php?oid=' + m[1] + '&id=' + m[2] + '&hd=2&autoplay=1';
+      box.hidden = false; document.documentElement.classList.add('player-on');
+      box.querySelector('.player-x').focus();
+      return true;
+    }
+    function close() {
+      box.hidden = true; frame.src = 'about:blank';
+      document.documentElement.classList.remove('player-on');
+      if (last) last.focus();
+    }
+    cards.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+        if (open(a)) e.preventDefault();
+      });
+    });
+    box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('player-x')) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) close(); });
+  })();
 })(this);

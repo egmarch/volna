@@ -310,3 +310,13 @@ a.vid .vid-t{font-weight:700;color:#fff}
   .home .card,.home .panel,.home form,.home .done{padding:22px 20px}
   .home footer{margin-top:72px}
 }
+
+/* плеер */
+.player{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(10,11,12,.88);backdrop-filter:blur(8px)}
+.player-frame{position:relative;height:min(86vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;max-width:100%;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-x{position:absolute;top:14px;right:14px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.14);cursor:pointer}
+.player-x::before,.player-x::after{content:'';position:absolute;top:50%;left:50%;width:18px;height:2px;margin:-1px 0 0 -9px;background:#fff;transform:rotate(45deg)}
+.player-x::after{transform:rotate(-45deg)}
+.player-x:hover{background:rgba(255,255,255,.26)}
+.player-on{overflow:hidden}
