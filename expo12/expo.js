@@ -69,8 +69,7 @@
       var left = Math.max(0, Math.floor((until - now) / 1000));
       if (!left) {
         timer.dataset.done = 'true';
-        timer.querySelector('.pill').textContent = 'Началось';
-        timer.querySelector('.status-text').textContent = 'Время пришло.';
+        timer.hidden = true;
         clearInterval(iv);
         return;
       }
@@ -80,7 +79,7 @@
       u.s.textContent = pad(left % 60);
     };
     var iv = setInterval(tick, 1000); tick();
-    timer.hidden = false;
+    if (timer.dataset.done !== 'true') timer.hidden = false;
   }
 
   all('[data-release]').forEach(function (el) {
@@ -90,4 +89,26 @@
     var label = el.querySelector('.card-go');
     if (label) label.textContent = open ? 'Читать обзор →' : 'Откроется ' + human(el.dataset.release);
   });
+  /* галерея видео: стрелки и автопрокрутка раз в 10 секунд */
+  (function () {
+    var strip = document.querySelector('.vids');
+    if (!strip) return;
+    var wrap = strip.parentNode, prev = wrap.querySelector('.prev'), next = wrap.querySelector('.next');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused = false;
+    function step(dir) {
+      var card = strip.querySelector('.vid');
+      var w = card.getBoundingClientRect().width + 14;
+      var max = strip.scrollWidth - strip.clientWidth;
+      var to = strip.scrollLeft + dir * w;
+      if (dir > 0 && strip.scrollLeft >= max - 4) to = 0;
+      else if (dir < 0 && strip.scrollLeft <= 4) to = max;
+      strip.scrollTo({ left: to, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (e) { wrap.addEventListener(e, function () { paused = true; }, { passive: true }); });
+    ['mouseleave', 'focusout', 'touchend'].forEach(function (e) { wrap.addEventListener(e, function () { paused = false; }, { passive: true }); });
+    setInterval(function () { if (!paused && !document.hidden) step(1); }, 10000);
+  })();
 })(this);

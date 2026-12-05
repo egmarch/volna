@@ -16,9 +16,9 @@
 <meta property="og:image:width" content="960">
 <meta property="og:image:height" content="540">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="expo.css?v=11">
+<link rel="stylesheet" href="expo.css?v=20261205c">
 </head>
-<body>
+<body class="home">
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -56,10 +56,17 @@ document.addEventListener('click',function(e){
     <p class="lead">Первую версию монтажа показываем на следующий день, правки обсуждаем <b>до финальной сборки</b>.</p>
     <div class="actions">
       <a class="btn" id="cta" href="https://t.me/Egmarch">Обсудить съёмку в Telegram →</a>
-      <p class="note">Без созвона — можно прямо в переписке</p>
       <a class="btn ghost" href="../#portfolio">Смотреть портфолио</a>
+      <p class="note">Без созвона — можно прямо в переписке</p>
     </div>
-    <p class="services">Документальные и корпоративные фильмы · Реклама с 3D и VFX · Репортажи с мероприятий · Подкасты и интервью · YouTube-продюсирование · Reels, Shorts и VK Клипы</p>
+    <ul class="chips" aria-label="Что снимаем">
+      <li>Документальные и корпоративные фильмы</li>
+      <li>Реклама с 3D и VFX</li>
+      <li>Репортажи с мероприятий</li>
+      <li>Подкасты и интервью</li>
+      <li>YouTube-продюсирование</li>
+      <li>Reels, Shorts и VK Клипы</li>
+    </ul>
     <p class="fine">Съёмка на профессиональном кинооборудовании.</p>
   </div>
 
@@ -76,43 +83,37 @@ document.addEventListener('click',function(e){
   </div>
 
   <section id="report">
+    <p class="eyebrow">С выставки</p>
     <h2>Отчёт · день 1</h2>
     <p class="sub">Шесть коротких вертикальных видео с разговорами с фермерами. Открываются во ВКонтакте.</p>
+    <div class="vids-wrap">
     <div class="vids">
       <a class="vid" href="https://vk.ru/clip-240438229_456239056" target="_blank" rel="noopener" style="background-image:url(img/v1.jpg)" aria-label="Видео 1 во ВКонтакте">
-        <span class="vid-n">1</span>
         <span class="vid-play" aria-hidden="true"></span>
-        <span class="vid-t">Смотреть в VK</span>
       </a>
       <a class="vid" href="https://vk.ru/clip-240438229_456239053" target="_blank" rel="noopener" style="background-image:url(img/v2.jpg)" aria-label="Видео 2 во ВКонтакте">
-        <span class="vid-n">2</span>
         <span class="vid-play" aria-hidden="true"></span>
-        <span class="vid-t">Смотреть в VK</span>
       </a>
       <a class="vid" href="https://vk.ru/clip-240438229_456239055" target="_blank" rel="noopener" style="background-image:url(img/v3.jpg)" aria-label="Видео 3 во ВКонтакте">
-        <span class="vid-n">3</span>
         <span class="vid-play" aria-hidden="true"></span>
-        <span class="vid-t">Смотреть в VK</span>
       </a>
       <a class="vid" href="https://vk.ru/clip-240438229_456239052" target="_blank" rel="noopener" style="background-image:url(img/v4.jpg)" aria-label="Видео 4 во ВКонтакте">
-        <span class="vid-n">4</span>
         <span class="vid-play" aria-hidden="true"></span>
-        <span class="vid-t">Смотреть в VK</span>
       </a>
       <a class="vid" href="https://vk.ru/clip-240438229_456239054" target="_blank" rel="noopener" style="background-image:url(img/v5.jpg)" aria-label="Видео 5 во ВКонтакте">
-        <span class="vid-n">5</span>
         <span class="vid-play" aria-hidden="true"></span>
-        <span class="vid-t">Смотреть в VK</span>
       </a>
       <a class="vid" href="https://vk.ru/clip-240438229_456239057" target="_blank" rel="noopener" style="background-image:url(img/v6.jpg)" aria-label="Видео 6 во ВКонтакте">
-        <span class="vid-n">6</span>
         <span class="vid-play" aria-hidden="true"></span>
-        <span class="vid-t">Смотреть в VK</span>
       </a>
+    </div>
+      <button class="vids-nav prev" type="button" aria-label="Назад"></button>
+      <button class="vids-nav next" type="button" aria-label="Вперёд"></button>
     </div>
   </section>
 
   <section>
+    <p class="eyebrow">Работы</p>
     <h2>Сняли более 100 подкастов</h2>
     <p class="sub">Есть кейсы в строительстве, девелопменте, производстве, IT и госсекторе. До съёмки подскажем, как подготовиться, с чего начать рассказ и что лучше показать в кадре, а не объяснять словами.</p>
     <div class="works">
@@ -132,6 +133,7 @@ document.addEventListener('click',function(e){
   </section>
 
   <section>
+    <p class="eyebrow">Разборы</p>
     <h2>Что вам сейчас важнее: внимание или прибыль?</h2>
     <p class="sub">Два подробных разбора. Выберите тот, который отвечает на ваш вопрос.</p>
     <div class="cards">
@@ -151,6 +153,7 @@ document.addEventListener('click',function(e){
   </section>
 
   <section id="brief">
+    <p class="eyebrow">Заявка</p>
     <h2>Расскажите, что хотите показать и кому</h2>
     <p class="sub">Новый объект — партнёрам, производство — заказчикам, опыт вашей команды — будущим клиентам. Напишите в двух словах: пришлю близкий по задаче пример из работ VOLNA film, предложу формат и сориентирую по бюджету. Можно в переписке, без созвона.</p>
     <form id="f" novalidate>
@@ -177,18 +180,19 @@ document.addEventListener('click',function(e){
     </div>
   </section>
 
-  <div class="thanks">
-    <b>Записывали с нами интервью на конференции?</b>
-    Спасибо! Короткий ролик с вашей мыслью и фотографии со съёмки пришлём лично — туда, куда договорились после записи. Если материалы нужны вашей пресс-службе, напишите мне в Telegram.
-    <p><a class="btn ghost small" href="https://t.me/Egmarch" target="_blank" rel="noopener">Написать в Telegram →</a></p>
-  </div>
-
-  <section>
+  <section class="duo">
     <div class="panel">
-      <h2>Ищем гостей для разговора без купюр</h2>
+      <p class="eyebrow">Подкаст</p>
+      <h3>Ищем гостей для разговора без купюр</h3>
       <p>О чём в вашей отрасли редко говорят открыто? Если за темой стоит ваш личный опыт — приходите.</p>
       <p class="deal"><b>С нас</b> — контент, монтаж и охваты: публикуем у себя и у партнёров.<br><b>С вас</b> — три часа времени.</p>
-      <p><a href="nfk/"><b>Хочу к вам в гости →</b></a></p>
+      <a class="btn small" href="nfk/">Хочу к вам в гости →</a>
+    </div>
+    <div class="panel">
+      <p class="eyebrow">Гостям конференции</p>
+      <h3>Записывали с нами интервью?</h3>
+      <p>Спасибо! Короткий ролик с вашей мыслью и фотографии со съёмки пришлём лично — туда, куда договорились после записи. Если материалы нужны вашей пресс-службе, напишите в Telegram.</p>
+      <a class="btn ghost small" href="https://t.me/Egmarch" target="_blank" rel="noopener">Написать в Telegram →</a>
     </div>
   </section>
 
@@ -199,7 +203,7 @@ document.addEventListener('click',function(e){
 
 <div class="sticky off" id="sticky"><a class="btn" href="https://t.me/Egmarch">Обсудить съёмку →</a></div>
 
-<script src="expo.js?v=8"></script>
+<script src="expo.js?v=20261205c"></script>
 <script>
 (function(){
   var FORM={endpoint:'https://volna-leads.marchen.workers.dev',web3formsKey:'246fd5d1-07e1-4796-921d-62bdc22d6393'};
