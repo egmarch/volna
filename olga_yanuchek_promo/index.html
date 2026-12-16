@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Концепт промо-ролика — Ольга Янучек · организатор мероприятий</title>
+<style>
+  :root{
+    --paper:#faf7f2;
+    --card:#ffffff;
+    --ink:#1b1a18;
+    --muted:#6c665d;
+    --line:#e6dfd4;
+    --accent:#8c3b3f;
+    --accent-soft:#f3e7e4;
+    --gold:#b3894f;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter','Helvetica Neue',Arial,sans-serif;
+    font-size:16px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px 100px;}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    border-bottom:1px solid var(--line);
+    padding:64px 0 44px;
+    margin-bottom:52px;
+  }
+  .kicker{
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:26px;
+  }
+  h1{
+    font-family:Georgia,'Times New Roman',serif;
+    font-weight:400;
+    font-size:clamp(34px,5.4vw,58px);
+    line-height:1.06;
+    letter-spacing:-.015em;
+    margin:0 0 22px;
+  }
+  h1 em{font-style:italic;color:var(--accent);}
+  .lead{
+    font-size:clamp(16px,2vw,19px);
+    color:var(--muted);
+    max-width:62ch;
+    margin:0;
+  }
+  .meta{
+    display:flex;flex-wrap:wrap;gap:10px 30px;
+    margin-top:34px;font-size:13px;color:var(--muted);
+  }
+  .meta b{color:var(--ink);font-weight:600;}
+
+  /* ---------- SECTIONS ---------- */
+  section{margin-bottom:64px;scroll-margin-top:24px;}
+  .num{
+    font-family:Georgia,serif;font-size:13px;letter-spacing:.14em;
+    color:var(--gold);display:block;margin-bottom:8px;
+  }
+  h2{
+    font-family:Georgia,'Times New Roman',serif;
+    font-weight:400;font-size:clamp(23px,3.2vw,31px);
+    line-height:1.2;margin:0 0 18px;letter-spacing:-.01em;
+  }
+  h3{
+    font-size:15px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    margin:34px 0 12px;
+  }
+  p{margin:0 0 14px;max-width:70ch;}
+  .small{font-size:14px;color:var(--muted);}
+  strong{font-weight:600;}
+  .hl{background:linear-gradient(transparent 62%, var(--accent-soft) 62%);padding:0 2px;}
+
+  /* ---------- TAGS ---------- */
+  .tag{
+    display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    font-weight:600;padding:3px 9px;border-radius:2px;
+    background:var(--accent-soft);color:var(--accent);
+  }
+  .tag.gold{background:#f6efe2;color:#8a6a36;}
+
+  /* ---------- SCRIPT TABLE ---------- */
+  .script{border-top:1px solid var(--line);margin-top:24px;}
+  .row{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:0 22px;
+    border-bottom:1px solid var(--line);
+    padding:18px 0;
+    page-break-inside:avoid;
+    break-inside:avoid;
+  }
+  .row .t{
+    font-family:'SFMono-Regular',Consolas,monospace;
+    font-size:12.5px;color:var(--accent);padding-top:3px;white-space:nowrap;
+  }
+  .row .c .shot{
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:5px;
+  }
+  .row .c .desc{margin:0 0 8px;}
+  .line{
+    border-left:2px solid var(--accent);
+    padding:2px 0 2px 14px;margin:10px 0 0;
+    font-family:Georgia,serif;font-size:16.5px;font-style:italic;line-height:1.5;
+  }
+  .line .who{
+    display:block;font-family:'Inter',Arial,sans-serif;font-style:normal;
+    font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:4px;
+  }
+  .card-title{
+    display:inline-block;font-family:'SFMono-Regular',Consolas,monospace;
+    font-size:12px;letter-spacing:.14em;background:var(--ink);color:var(--paper);
+    padding:4px 10px;border-radius:2px;
+  }
+  .block-head{
+    background:#f2eee6;border-radius:3px;padding:14px 16px;margin:22px 0 0;
+    font-size:14px;
+  }
+  .block-head b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:5px;}
+
+  /* ---------- PHASE CARDS ---------- */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));margin-top:22px;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:4px;
+    padding:20px 20px 18px;
+  }
+  .card h4{
+    margin:0 0 6px;font-size:15px;font-weight:700;
+  }
+  .card .dur{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+  .card p{font-size:14.5px;margin:0 0 10px;color:#38352f;}
+  .card p:last-child{margin-bottom:0;}
+  .card .q{
+    font-family:Georgia,serif;font-style:italic;font-size:15px;
+    color:var(--accent);border-top:1px dashed var(--line);padding-top:10px;margin-top:12px;
+  }
+
+  /* ---------- SHOTLIST ---------- */
+  .cols{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:20px;}
+  ul.clean{list-style:none;padding:0;margin:0;}
+  ul.clean li{
+    padding:7px 0 7px 18px;position:relative;font-size:14.5px;
+    border-bottom:1px solid #f0ebe2;
+  }
+  ul.clean li:before{
+    content:'';position:absolute;left:0;top:16px;
+    width:6px;height:1px;background:var(--accent);
+  }
+
+  /* ---------- CHECKLIST ---------- */
+  .check{list-style:none;padding:0;margin:20px 0 0;counter-reset:c;}
+  .check li{
+    counter-increment:c;position:relative;
+    padding:14px 0 14px 46px;border-bottom:1px solid var(--line);
+    font-size:15.5px;
+  }
+  .check li:before{
+    content:counter(c,decimal-leading-zero);
+    position:absolute;left:0;top:14px;
+    font-family:Georgia,serif;font-size:14px;color:var(--gold);
+  }
+  .check li span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;}
+
+  /* ---------- NOTE ---------- */
+  .note{
+    background:#fffdf9;border:1px solid var(--line);border-left:3px solid var(--gold);
+    padding:16px 20px;border-radius:3px;margin:24px 0 0;font-size:14.5px;color:#3b3830;
+  }
+  .note b{color:var(--ink);}
+
+  /* ---------- TOP BANNER ---------- */
+  .banner{
+    background:#1b1a18;color:#f7f1e8;border-radius:4px;
+    padding:20px 24px;margin:32px 0 0;
+    display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+  }
+  .banner .ic{
+    font-family:Georgia,serif;font-size:20px;line-height:1;color:#d9a06a;
+  }
+  .banner .tt{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:#d9a06a;font-weight:600;margin-bottom:6px;
+  }
+  .banner p{
+    margin:0;font-size:14.5px;line-height:1.55;color:#e8e0d4;max-width:none;
+  }
+  .banner p + p{margin-top:7px;}
+
+  footer{
+    border-top:1px solid var(--line);margin-top:70px;padding-top:26px;
+    font-size:12.5px;color:var(--muted);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+
+  @media (max-width:640px){
+    .row{grid-template-columns:1fr;gap:6px;}
+    .row .t{padding-top:0;}
+    .cover{padding-top:40px;}
+    .wrap{padding:0 18px 70px;}
+    .line{font-size:16px;}
+  }
+
+  @media print{
+    body{background:#fff;font-size:11pt;}
+    .wrap{max-width:none;padding:0;}
+    section{margin-bottom:34px;}
+    .cover{padding-top:0;}
+    .card,.note,.block-head{background:#fff;}
+    .row{page-break-inside:avoid;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <div class="kicker">Концепт · промо-видео · декабрь</div>
+    <h1>Ольга Янучек:<br>от первого школьного праздника<br><em>до 300 гостей в Маяковском, хоровода на 200 человек и команды из 100+</em></h1>
+    <p class="lead">Два видео для организатора мероприятий: кинематографичный горизонтальный фильм для сайта и вертикальный ролик в бэкстейдж-эстетике. Документальная арка + цифры в оффере + крупные планы вместо «говорящей головы».</p>
+    <div class="meta">
+      <div><b>Клиент:</b> Ольга Янучек · yanuchek-event.ru</div>
+      <div><b>Опыт:</b> более 20 лет в индустрии</div>
+      <div><b>География:</b> Новосибирск + выезды</div>
+      <div><b>Форматы:</b> 16:9 (90–120 сек) + 9:16 (45–60 сек)</div>
+    </div>
+
+    <div class="banner">
+      <div class="ic">!</div>
+      <div>
+        <div class="tt">Перед съёмкой</div>
+        <p><strong>Все кейсы и цифры в документе — предварительные.</strong> Каждое число (мероприятия, города, бюджеты, размер команды, число гостей, названия заказчиков) и каждый кейс нужно уточнить у Ольги и подтвердить до съёмочного дня.</p>
+        <p>Значения в квадратных скобках — <span style="font-family:Consolas,monospace">[XX]</span> — это места под подстановку реальных данных, а не готовые факты.</p>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <span class="num">01</span>
+    <h2>Задача и логика</h2>
+    <p>Горизонтальный ролик на сайте уже работает — за отправную точку берём его структуру, но решаем её в двух разных регистрах. <strong>Горизонталь — кино:</strong> свет, стедикам, длинные планы, архив, звук, ощущение фильма. <strong>Вертикаль — бэкстейдж:</strong> рука, телефон, реальная смена, пыль и суета за час до начала. Одна съёмочная смена, два разных темперамента.</p>
+    <p>Общее у них одно: зритель должен понять, кого он слушает, и получить цифру, которая делает оффер весомым.</p>
+    <p>Три опоры концепта:</p>
+    <div class="grid">
+      <div class="card">
+        <div class="dur">Опора 1</div>
+        <h4>Лицо в первых трёх секундах</h4>
+        <p>Зритель должен понять, кого он слушает, до того как поймёт, о чём речь. Крупный план, прямой взгляд, первая фраза без музыки.</p>
+      </div>
+      <div class="card">
+        <div class="dur">Опора 2</div>
+        <h4>Коммерция через цифры</h4>
+        <p>Между смысловыми блоками — карточки-перебивки: мероприятий, лет, городов, человек в команде, бюджет. Работают и как ритм, и как усиление оффера.</p>
+      </div>
+      <div class="card">
+        <div class="dur">Опора 3</div>
+        <h4>Документалка на 75 секунд</h4>
+        <p>Сквозная личная арка: первый школьный праздник → больше 20 лет практики → 300 гостей в зале им. Маяковского. Архивные материалы и голос за кадром дают вес.</p>
+      </div>
+    </div>
+    <div class="note">
+      <b>Референс по ритму:</b> вирусный ролик «Чебоксарского трикотажа» — берём не эстетику, а принцип: короткие титры-панчи, резкий монтаж, контраст спокойного голоса и динамичной картинки. Всё, что касается «живы организатора», — это уже другой регистр: там работает не ирония, а узнаваемая усталость и точность.
+    </div>
+  </section>
+
+  <section>
+    <span class="num">02</span>
+    <h2>Фильм 1 — горизонтальный, кинематографичный</h2>
+    <p class="small">16:9, 90–120 секунд. Регистр — кино: длинные планы, свет, стедикам, широкий кадр, архив как документ. Реплики короткие, потому что паузы здесь тоже работают. Таймкоды ниже — ориентир на плотную 80-секундную сборку; в киноверсии каждый блок получает +3–5 секунд воздуха. Колонка «Текст» — то, что Ольга произносит синхронно в камеру.</p>
+
+    <div class="script">
+
+      <div class="row">
+        <div class="t">0:00–0:03</div>
+        <div class="c">
+          <div class="shot">Крупный план · 16:9 · глаза в верхней трети</div>
+          <p class="desc">Хук. Первые 1,5 секунды — тишина, только голос. Никакой музыки, никакого логотипа. Мягкий боковой свет, фон размыт.</p>
+          <div class="line"><span class="who">Ольга, в камеру</span>«Я — Ольга Янучек. Больше двадцати лет я делаю чужие праздники так, чтобы вы на них отдыхали».</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="t">0:03–0:05</div>
+        <div class="c">
+          <div class="shot">Титр-карточки на чёрном · 3 по 0,6 сек</div>
+          <p class="desc">Монтаж на бите. Каждая карточка — одна цифра, один звук.</p>
+          <span class="card-title">БОЛЕЕ 20 ЛЕТ</span> &nbsp;→&nbsp;
+          <span class="card-title">[XX] МЕРОПРИЯТИЙ</span> &nbsp;→&nbsp;
+          <span class="card-title">[X] ГОРОДОВ</span>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="t">0:05–0:14</div>
+        <div class="c">
+          <div class="shot">Архив · стол, альбом, школьное фото · зум на тетрадку со сценарием</div>
+          <p class="desc">Тёплый свет, лёгкий VHS-шум, съёмка «вживую» на столе. Скан-копия выглядит дешевле, чем фото, снятое на телефон поверх стола. Улыбка и самоирония обязательны.</p>
+          <div class="line"><span class="who">Голос за кадром</span>«Мой первый праздник — первый класс. Сценарий в тетрадке, бюджет — ноль, реквизит — всё, что нашлось в кабинете труда. Класс был в восторге. Учительница — не очень».</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="t">0:14–0:17</div>
+        <div class="c">
+          <div class="shot">Макро: тетрадка со сценарием / вырезанные из бумаги буквы / стенгазета</div>
+          <p class="desc">Пауза перед входом музыки. Панч-титр.</p>
+          <span class="card-title">С ТЕХ ПОР ПРОГРАММА ВСЕГДА ОБЯЗАТЕЛЬНАЯ</span>
+        </div>
+      </div>
+
+      <div class="block-head"><b>Блок 1 из 4</b>Смета — первая «жиза». Задача блока: показать объём невидимой работы за неделю до события.</div>
+      <div class="row">
+        <div class="t">0:17–0:27</div>
+        <div class="c">
+          <div class="shot">Крупняки · 5–6 кадров по 1 сек</div>
+          <p class="desc">Лицо в свете ноутбука, экран со сметой, часы 03:40, остывший кофе, рука зачёркивает строку, палец по калькулятору.</p>
+          <div class="line"><span class="who">Голос</span>«Смета — это не табличка. Это [47] версий, три ночи и одна цифра, в которую нужно попасть».</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="t">0:27–0:29</div>
+        <div class="c">
+          <div class="shot">Карточка-цифра · разрядка ритма</div>
+          <span class="card-title">[XX] МЕРОПРИЯТИЙ ЗА 20 ЛЕТ</span>
+        </div>
+      </div>
+
+      <div class="block-head"><b>Блок 2 из 4</b>Подрядчики. Ключевая мысль сайта — «собираю суперкоманды» — здесь показывается буквально, руками и предметами.</div>
+      <div class="row">
+        <div class="t">0:29–0:39</div>
+        <div class="c">
+          <div class="shot">Крупняки процесса</div>
+          <p class="desc">Рация в руке, ухо с гарнитурой, палец по таймингу, десять окон смет в мессенджере, туфли быстрым шагом по коридору.</p>
+          <div class="line"><span class="who">Голос</span>«В одном проекте — до [40] человек команды и [120] подрядчиков. Кто-то опоздает. Кто-то перепутает адрес. Моя работа — чтобы вы об этом не узнали».</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="t">0:39–0:41</div>
+        <div class="c">
+          <div class="shot">Карточка</div>
+          <span class="card-title">100+ ЧЕЛОВЕК В КОМАНДЕ</span>
+        </div>
+      </div>
+
+      <div class="block-head"><b>Блок 3 из 4</b>Площадка и день Х. Контраст с предыдущим блоком: вместо скорости — спокойствие и точность.</div>
+      <div class="row">
+        <div class="t">0:41–0:50</div>
+        <div class="c">
+          <div class="shot">Крупняки + общий план зала</div>
+          <p class="desc">Макет зала на столе, рулетка, план на 12 листах, она считает вслух и загибает пальцы, часы «за 30 минут до».</p>
+          <div class="line"><span class="who">Голос</span>«[14] площадок, [X] городов, тайминг на [12] страниц. А в день события я приезжаю за три часа и ухожу в тень».</div>
+        </div>
+      </div>
+
+      <div class="block-head"><b>Блок 4 из 4</b>Масштаб и эмоции. Здесь впервые появляется «красиво»: зал, свет, гости. Только крупные планы гостей и детали.</div>
+      <div class="row">
+        <div class="t">0:50–1:00</div>
+        <div class="c">
+          <div class="shot">8–10 динамичных кадров · существующий материал</div>
+          <p class="desc">Хоровод на 200 человек, вспышки, смех, руки, бокалы, конфетти. Монтаж на бите, движение в кадре, никаких статичных общих планов.</p>
+          <div class="line"><span class="who">Голос</span>«[200] человек в хороводе. Бюджеты до [XX] миллионов. «Блеск», [заказчик], [заказчик] — всех не назову, но они возвращаются».</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="t">1:00–1:10</div>
+        <div class="c">
+          <div class="shot">Оффер · крупный план · спокойный темп</div>
+          <p class="desc">Прямо в камеру, без пафоса, чуть тише и медленнее — после динамики это читается как «а теперь по делу».</p>
+          <div class="line"><span class="who">Ольга, в камеру</span>«Корпоратив — 10 % от бюджета. Тимбилдинг — от 180 тысяч. Вам останется приехать за 30 минут и быть гостем».</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="t">1:10–1:15</div>
+        <div class="c">
+          <div class="shot">Финальный кадр · она на площадке · мягкий свет</div>
+          <p class="desc">Титры и CTA. Никакого «спасибо за просмотр» — только имя, география и способ связаться.</p>
+          <span class="card-title">ОЛЬГА ЯНУЧЕК · НОВОСИБИРСК И [X] ГОРОДОВ</span><br>
+          <span class="small" style="display:block;margin-top:10px;">Телефон · Telegram · yanuchek-event.ru</span>
+        </div>
+      </div>
+
+    </div>
+
+    <h3>Кейсы, которые якорем идут в кадр</h3>
+    <div class="grid">
+      <div class="card">
+        <div class="dur">Кейс · 30-летие «Блеск»</div>
+        <h4>300 гостей в Маяковском</h4>
+        <p>Концертный комплекс им. В. Маяковского: официальная часть и банкет.</p>
+        <div class="q">300 гостей · 100+ человек в команде</div>
+      </div>
+      <div class="card">
+        <div class="dur">Кейс · «Хорошо жить на Руси-матушке!»</div>
+        <h4>Хоровод на 200 человек</h4>
+        <p>Славянский праздник: погружение в старину, мастер-классы, вечерний пир, финал — большой родовой хоровод.</p>
+        <div class="q">200 человек в финальном хороводе</div>
+      </div>
+      <div class="card">
+        <div class="dur">Кейс · 20-летие «РЖД-партнёр Сибирь»</div>
+        <h4>Офис и склад вместе</h4>
+        <p>Праздник, объединяющий сотрудников офиса и склада.</p>
+        <div class="q">[Уточнить: гости, площадка, бюджет]</div>
+      </div>
+    </div>
+    <div class="note" style="border-left-color:var(--accent);">
+      <b>Оговорка по кейсам:</b> названия и цифры взяты с сайта — перед кадром подтвердить у Ольги, особенно право упоминать бренды заказчиков и цифры бюджетов.
+    </div>
+
+    <div class="note">
+      <b>Форматы цифр в горизонтали:</b> все карточки — один шрифт, один размер, одна позиция в кадре (по центру, чуть выше середины). Пять карточек за ролик — предел; шестая уже превращает видео в слайд-шоу. В вертикали правило обратное: там карточки живут как надписи маркером по смете и по стеклу, но их тоже не больше пяти.
+    </div>
+  </section>
+
+  <section>
+    <span class="num">03</span>
+    <h2>Фильм 2 — вертикальный, бэкстейдж-эстетика</h2>
+    <p>9:16, 45–60 секунд, <strong>один ролик</strong>. Снимается не как реклама, а как живая смена: рука, телефон и экшн-камера, естественный свет, зерно, сбитая композиция, интершум, голос «на бегу». Никакого глянца — зритель должен поверить, что подсмотрел рабочий день.</p>
+    <p>Внутри — пять битов по 6–10 секунд. Каждый держит одну мысль и одну цифру. Типографика грубее, чем в горизонтали: не карточки на чёрном, а маркер, стикер, надпись на смете, таймер на экране телефона.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="dur">Бит 1 · 0:00–0:08</div>
+        <h4>Первый школьный праздник</h4>
+        <p>Стол, альбом, рука листает. Резкий зум на школьное фото и тетрадку со сценарием, звук пленки. Без заставки — сразу крупняк.</p>
+        <p><span class="small">Цифра:</span> «бюджет — ноль» → «более 20 лет спустя».</p>
+        <div class="q">«Мой первый проект — первый класс»</div>
+      </div>
+      <div class="card">
+        <div class="dur">Бит 2 · 0:08–0:20</div>
+        <h4>3:40 утра</h4>
+        <p>Ночная кухня, ноутбук, остывший кофе, зачёркнутые строки, таймер на экране телефона. Один непрерывный план с рук, свет только от монитора.</p>
+        <p><span class="small">Цифра:</span> [47] версий сметы / бюджет самого крупного проекта.</p>
+        <div class="q">«В 3:40 утра я переписываю смету»</div>
+      </div>
+      <div class="card">
+        <div class="dur">Бит 3 · 0:20–0:32</div>
+        <h4>Рация</h4>
+        <p>Только крупняки и перебивки на ходу: рация, ухо с гарнитурой, палец по таймингу, туфли по коридору, выдох. Камера трясётся — так и надо.</p>
+        <p><span class="small">Цифра:</span> [40] человек в команде, [120] подрядчиков.</p>
+        <div class="q">«Ни один из них не должен вас побеспокоить»</div>
+      </div>
+      <div class="card">
+        <div class="dur">Бит 4 · 0:32–0:46</div>
+        <h4>Пустой зал → полный зал</h4>
+        <p>Склейка на движении: она одна в пустом зале проверяет приборы → тот же кадр, но зал уже полный, свет, гости. Самый сильный переход во всём ролике.</p>
+        <p><span class="small">Цифра:</span> за 3 часа до / за 30 минут до.</p>
+        <div class="q">«Я приезжаю за три часа. Вы — за тридцать минут»</div>
+      </div>
+      <div class="card">
+        <div class="dur">Бит 5 · 0:46–0:58</div>
+        <h4>Двести человек</h4>
+        <p>Кейс «Хорошо жить на Руси-матушке»: эскиз хоровода на салфетке → тот же хоровод сверху, с балкона, на телефоне. Финальный кадр — её спина в толпе.</p>
+        <p><span class="small">Цифры:</span> 200 гостей, [X] мастер-классов, [X] часов программы.</p>
+        <div class="q">«Хоровод на 200 человек — это не танец, это логистика»</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Почему бэкстейдж, а не «второй рекламный ролик»</b> — горизонталь продаёт масштаб, вертикаль продаёт человека. В ленте доверие вызывает не свет и не стедикам, а беспорядок, в котором видно компетентность: рация, тайминг, три часа до начала. Один ролик в таком регистре работает сильнее, чем серия глянцевых нарезок.
+    </div>
+    <div class="note" style="border-left-color:var(--accent);">
+      <b>Первые две секунды — четыре варианта на тест</b> (один монтаж, разный первый кадр): «Мой первый проект — первый класс» · «В 3:40 утра я переписываю смету» · «Худшее, что может случиться на корпоративе, — вы это увидите» · «Больше двадцати лет я работаю в чужих праздниках».
+    </div>
+  </section>
+
+  <section>
+    <span class="num">04</span>
+    <h2>Что снять: два подхода за одну смену</h2>
+    <p>Оба ролика снимаются в один день и частично из одного материала, но разными инструментами. Кинематографичная часть — стедикам, длинные фокусные, поставленный свет, широкие планы зала. Бэкстейдж — с рук и на телефон, естественный свет, движение, интершум без чистки. Крупные планы нужны обоим: именно ими лечится «говорящая голова».</p>
+
+    <div class="block-head"><b>Разделение смены</b>Первая половина дня — кино: интервью, архив на столе, общие планы площадки, свет. Вторая — бэкстейдж: реальная подготовка, рации, суета, живые реакции. Второй блок нельзя поставить, его можно только поймать, поэтому оператор с телефоном работает параллельно основному.</div>
+
+    <div class="cols">
+      <div>
+        <h3>Ольга · 8–10 крупных планов</h3>
+        <ul class="clean">
+          <li>Глаза · прямой взгляд в камеру</li>
+          <li>Глаза · взгляд в сторону, задумалась</li>
+          <li>Руки · сортирует карточки / бейджи</li>
+          <li>Руки · чашка кофе, палец по клавиатуре</li>
+          <li>Ухо · гарнитура, рация</li>
+          <li>Профиль · свет экрана в темноте</li>
+          <li>Выдох после финала · эмоция</li>
+          <li>Улыбка · живая, непостановочная</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Процесс · предметы</h3>
+        <ul class="clean">
+          <li>Смета на экране · курсор, цифры</li>
+          <li>Тайминг-лист на [12] страниц · листается</li>
+          <li>Рация · кнопка, шипение</li>
+          <li>Рулетка по полу зала</li>
+          <li>Макет зала на столе · сверху</li>
+          <li>Часы · 03:40 и «за 30 минут»</li>
+          <li>Туфли · быстрый шаг по коридору</li>
+          <li>Ключи, бейдж, шариковая ручка</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Гости и архив</h3>
+        <ul class="clean">
+          <li>Крупняки гостей с прошлых событий</li>
+          <li>Хоровод на 200 человек · сверху</li>
+          <li>Вспышки, руки, конфетти, бокалы</li>
+          <li>Школьные фото на столе · рука листает</li>
+          <li>Тетрадка со сценарием · почерк в клетку</li>
+          <li>Вырезанные из бумаги буквы · макро</li>
+          <li>Старые фото с первых событий</li>
+          <li>Материал «нулевых» · цифровые фото</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Технические требования</h3>
+    <ul class="clean">
+      <li>Горизонталь: 4К, 16:9, 24–25 к/с, стедикам и штатив, поставленный свет. Звук — петличка плюс второй микрофон на интершум.</li>
+      <li>Вертикаль: 1080×1920, 25–50 к/с, съёмка с рук, допустимы телефон и экшн-камера. Зерно и лёгкая нестабильность кадра — часть стиля, не брак.</li>
+      <li>Речь — основа обоих роликов, петличка обязательна. Интершум в бэкстейдже не вычищаем полностью, он создаёт достоверность.</li>
+      <li>Музыка: под голосом минус 12–15 дБ. В горизонтали — один трек на весь фильм, в вертикали — резкие входы и обрывы на склейках.</li>
+      <li>Субтитры крупные, в нижней трети, с отступом от края (верх не перекрывать — там интерфейс соцсетей).</li>
+      <li>Архив снимать «вживую» на столе с рукой — так он читается как документ, а не как скан.</li>
+      <li>Съёмка с запасом по кадру: вертикаль потом собирается кропом из тех же дублей, если не хватило отдельного материала.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="num">05</span>
+    <h2>Что нужно уточнить у Ольги</h2>
+    <p>Без этих данных оффер повиснет, а карточки придётся ставить с пустыми скобками.</p>
+    <ol class="check">
+      <li>Точное число мероприятий за всё время<span>Нужно для первой тройки карточек и для финального титра.</span></li>
+      <li>Самый большой бюджет и что это было<span>Ограничение: клиенты не всегда разрешают называть суммы — тогда используем формулировку «бюджеты до [X] миллионов» без привязки к проекту.</span></li>
+      <li>География: сколько городов и стран<span>На сайте Новосибирск + выезды — нужен точный список или хотя бы количество.</span></li>
+      <li>Заказчики, которых можно называть<span>И письменное согласие на использование логотипов и названий в видео.</span></li>
+      <li>Максимальное число гостей на одном событии<span>По кейсу «Хорошо жить на Руси-матушке» — 200 в хороводе; было ли больше.</span></li>
+      <li>Год первого «настоящего» заказа<span>Для арки «от первого школьного праздника до сегодня» и для проверки формулировки «более 20 лет» — от чего считаем: с первого платного события или с первого события вообще.</span></li>
+      <li>Есть ли архив: школьные фото, тетрадки со сценариями, первые проекты<span>Если нет школьных материалов — заменяем на другой детский артефакт или нарисованный сейчас «план праздника».</span></li>
+      <li>Размер команды в самом крупном проекте<span>Сколько человек в штабе и сколько подрядчиков — две разные цифры, обе работают.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="num">06</span>
+    <h2>Итог на одну страницу</h2>
+    <p><strong>Фильм 1 — горизонталь, кино, 90–120 сек:</strong> лицо → архивный панч → 4 блока (смета, подрядчики, площадка, масштаб) с цифровыми карточками → оффер → CTA. Стедикам, свет, воздух в монтаже.</p>
+    <p><strong>Фильм 2 — вертикаль, бэкстейдж, 45–60 сек:</strong> один непрерывный «день из жизни» из пяти битов, съёмка с рук, интершум, грубая типографика, четыре варианта первых двух секунд на тест.</p>
+    <p><strong>Съёмочный фокус:</strong> 8–10 крупняков Ольги, 8 предметов процесса, крупняки гостей из архива, архивные материалы на столе — плюс параллельный оператор с телефоном на бэкстейдже.</p>
+    <p><strong>Главное перед стартом:</strong> все цифры и кейсы подтвердить у Ольги. Ни одна карточка не уходит в монтаж без подписанного факта.</p>
+    <p><strong>Критерий готовности:</strong> если из ролика вырезать весь текст, по картинке всё равно понятно, что человек организует большие события и делает это давно.</p>
+  </section>
+
+  <footer>
+    <div>Концепт промо-ролика · Ольга Янучек · организатор мероприятий</div>
+    <div>yanuchek-event.ru</div>
+  </footer>
+
+</div>
+</body>
+</html>
